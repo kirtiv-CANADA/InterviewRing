@@ -4,6 +4,7 @@ from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
 
+from app.api import jobs
 from app.config import get_settings
 from app.telephony import twilio_webhook, websocket_handler
 
@@ -27,6 +28,7 @@ def create_app() -> FastAPI:
     async def health():
         return {"status": "ok", "app": settings.app_name}
 
+    app.include_router(jobs.router)
     app.include_router(twilio_webhook.router)
     app.include_router(websocket_handler.router)
     return app

@@ -26,8 +26,14 @@ class Settings(BaseSettings):
     )
     relay_language: str = "en-US"
 
+    # LLM: "none" (fallback questions only), "anthropic" or "gemini"
+    llm_provider: str = "none"
     llm_api_key: str = ""
     llm_model: str = ""
+    llm_timeout_seconds: float = 8.0
+
+    interview_question_count: int = 6
+    max_caller_turns: int = 40
 
     database_url: str = "postgresql://interviewring:interviewring@db:5432/interviewring"
     redis_url: str = "redis://redis:6379/0"
