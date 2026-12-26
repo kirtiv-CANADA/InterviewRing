@@ -36,6 +36,8 @@ class AnswerRecord:
     follow_up_question: str = ""
     follow_up_answer: str = ""
     skipped: bool = False
+    answer_seconds: float | None = None       # speaking time, when known (web practice)
+    follow_up_seconds: float | None = None
 
 
 @dataclass

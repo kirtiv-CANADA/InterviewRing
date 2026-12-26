@@ -26,11 +26,14 @@ def next_question(state: InterviewState) -> PlannedQuestion | None:
     return question
 
 
-def save_answer(state: InterviewState, text: str, skipped: bool = False) -> AnswerRecord | None:
+def save_answer(
+    state: InterviewState, text: str, skipped: bool = False, seconds: float | None = None
+) -> AnswerRecord | None:
     record = state.current_answer
     if record is not None:
         record.answer = text
         record.skipped = skipped
+        record.answer_seconds = seconds
     return record
 
 
@@ -39,9 +42,10 @@ def save_follow_up(state: InterviewState, follow_up_question: str) -> None:
         state.current_answer.follow_up_question = follow_up_question
 
 
-def save_follow_up_answer(state: InterviewState, text: str) -> None:
+def save_follow_up_answer(state: InterviewState, text: str, seconds: float | None = None) -> None:
     if state.current_answer is not None:
         state.current_answer.follow_up_answer = text
+        state.current_answer.follow_up_seconds = seconds
 
 
 def finish_interview(state: InterviewState) -> dict:
