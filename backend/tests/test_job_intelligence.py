@@ -83,3 +83,19 @@ def test_plan_without_technical_skills_still_works():
 def test_default_plan_is_available():
     assert default_plan().role_title == "Software Developer"
     assert len(default_plan().questions) == 6
+
+
+def test_customer_service_role_gets_customer_questions():
+    from app.job_intelligence.presets import get_preset_text
+    plan = build_plan_from_text(get_preset_text("customer_service"), 6)
+    assert plan.level == "junior"
+    assert "Customer Service" in plan.competencies
+    assert all(q.kind in ("intro", "behavioral") for q in plan.questions)
+    assert len(plan.questions) == 6
+
+
+def test_rotation_changes_questions():
+    text = SAMPLE_JD
+    first = {q.text for q in build_plan_from_text(text, 6, rotation=0).questions}
+    second = {q.text for q in build_plan_from_text(text, 6, rotation=1).questions}
+    assert first != second

@@ -22,13 +22,14 @@ SOFT_SKILL_TO_COMPETENCY = {
     "Leadership": "Leadership",
     "Problem Solving": "Problem Solving",
     "Agile": "Agile Delivery",
+    "Customer Service": "Customer Service",
 }
 
 # Tie-break order when two competencies have the same weight.
 PRIORITY = [
     "Programming", "Backend & APIs", "Databases", "Testing & Quality",
     "Cloud & DevOps", "Frontend Development", "AI & Machine Learning",
-    "Communication & Teamwork", "Problem Solving", "Leadership", "Agile Delivery",
+    "Customer Service", "Communication & Teamwork", "Problem Solving", "Leadership", "Agile Delivery",
 ]
 ALWAYS_INCLUDED = ["Communication & Teamwork", "Problem Solving"]
 

@@ -22,7 +22,9 @@ DEFAULT_JOB_TEXT = (
 )
 
 
-def _pick(competencies: list[Competency], count: int, level_idx: int, used: set[str]) -> list[tuple[Competency, str]]:
+def _pick(
+    competencies: list[Competency], count: int, level_idx: int, used: set[str], rotation: int = 0
+) -> list[tuple[Competency, str]]:
     """Choose `count` questions, cycling through competencies, never repeating text."""
     picked: list[tuple[Competency, str]] = []
     uses: dict[str, int] = {}
@@ -32,7 +34,7 @@ def _pick(competencies: list[Competency], count: int, level_idx: int, used: set[
         competency = competencies[i % len(competencies)]
         skill = competency.skills[0] if competency.skills else ""
         for attempt in range(3):
-            index = level_idx + uses.get(competency.name, 0) + attempt
+            index = level_idx + rotation + uses.get(competency.name, 0) + attempt
             text = get_question(competency.name, index, skill)
             if text and text not in used:
                 used.add(text)
@@ -48,6 +50,7 @@ def build_plan(
     competencies: list[Competency],
     experience: ExperienceProfile,
     total_questions: int = 6,
+    rotation: int = 0,
 ) -> InterviewPlan:
     total_questions = max(3, min(total_questions, 10))
     level_idx = LEVEL_INDEX[experience.level]
@@ -62,8 +65,8 @@ def build_plan(
         technical_count = remaining - behavioral_count
 
     used: set[str] = set()
-    tech_picks = _pick(technical, technical_count, level_idx, used)
-    beh_picks = _pick(behavioral, behavioral_count, level_idx, used)
+    tech_picks = _pick(technical, technical_count, level_idx, used, rotation)
+    beh_picks = _pick(behavioral, behavioral_count, level_idx, used, rotation)
 
     questions = [
         PlannedQuestion(
@@ -93,13 +96,13 @@ def build_plan(
     )
 
 
-def build_plan_from_text(raw_text: str, total_questions: int = 6) -> InterviewPlan:
+def build_plan_from_text(raw_text: str, total_questions: int = 6, rotation: int = 0) -> InterviewPlan:
     """Full pipeline: parse -> extract skills -> map -> analyze -> plan."""
     job = parse_job_text(raw_text)
     skills = extract_skills(job.text)
     competencies = map_to_competencies(skills)
     experience = analyze_experience(job.text, job.title)
-    return build_plan(job, skills, competencies, experience, total_questions)
+    return build_plan(job, skills, competencies, experience, total_questions, rotation)
 
 
 _default_plan: InterviewPlan | None = None
